@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邱氏集团 - 新闻详情</title>
+    <link rel="shortcut icon" href="img/logo.png" type="image/png">
+    <meta name="description" content="邱氏集团宇宙科技新闻详情，涵盖技术突破、企业动态等深度内容">
+    <meta name="keywords" content="邱氏集团,宇宙科技,新闻详情,星际探测器,航天合作">
+    <!-- CSS 资源引入 -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .detail-container {
+            padding: 40px 0;
+            background-color: #f8fafc;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-title {
+            /* 原有样式保持 */
+            color: #1e293b;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail-info {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .detail-content {
+            line-height: 1.8;
+        }
+
+        .detail-content img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin: 0 auto 30px;
+            display: block;
+        }
+
+        .detail-content p {
+            color: #475569;
+            font-size: 16px;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .detail-content strong {
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #165DFF;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            color: #0F46D1;
+            text-decoration: underline;
+        }
+
+        .back-link i {
+            margin-right: 5px;
+        }
+
+        .detail-container {
+            padding: 40px 0;
+            background-color: #f8fafc;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            max-width: 1200px;
+            /* 限制页面主体最大宽度 */
+            margin: 0 auto;
+            /* 让主体容器水平居中 */
+        }
+
+        .title-wrapper {
+            max-width: 100%;
+            /* 继承父容器宽度 */
+            padding: 0 20px;
+            /* 左右内边距，避免标题贴边 */
+            margin-bottom: 20px;
+        }
+
+        #newsTitle {
+            font-size: 26px;
+            font-weight: 600;
+            color: #1e293b;
+            word-wrap: break-word;
+            /* 允许长单词/短语自动换行 */
+            overflow-wrap: break-word;
+            /* 增强跨浏览器兼容性（替代 word-wrap） */
+            line-height: 1.4;
+            /* 调整行高，优化多行显示 */
+            margin-bottom: 10px;
+        }
+
+        .detail-info {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* 其他原有样式保持不变 */
+    </style>
+    <script src="js/jquery-1.8.3.min.js"></script>
+    <script type="text/javascript" src="./js/common.js"></script>
+    <script src="js/html.js"></script>
+</head>
+
+<body>
+    <!-- 头部导航 -->
+    <header id="header">
+        <script>html_header(document);</script>
+    </header>
+
+    <!-- 新闻详情主体 -->
+    <div class="detail-container">
+        <div class="container">
+            <!-- 新增标题容器，用于控制宽度和内边距 -->
+            <div class="title-wrapper">
+                <h1 id="newsTitle">新闻加载中...</h1>
+            </div>
+            <div class="detail-info" id="newsInfo">加载中...</div>
+            <div class="detail-content" id="newsContent">
+                <img src="img/loading.gif" alt="加载中" style="width: 100px; height: auto; margin: 0 auto;">
+            </div>
+        </div>
+    </div>
+
+    <footer style="margin-top: 0; background-color: #0f172a; color: #e2e8f0; padding: 30px 0;" id="footer">
+        <script>html_footer(document);</script>
+    </footer>
+
+    <!-- JS 资源引入 -->
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/main.min.js"></script>
+    <script>
+        // 页面加载时根据 URL 参数加载对应新闻
+        $(document).ready(function () {
+            console.log("页面已就绪，开始请求数据");
+            // 从 URL 提取新闻 ID
+            var newsId = getQueryVariable("id");
+            // 无 ID 时默认查询 ID=101 的新闻
+            if (!newsId) {
+                newsId = "101";
+                console.log("未提取到 ID，使用默认值：", newsId);
+            }
+
+            // 发送 Ajax 请求到后端接口
+            console.log("开始发起 Ajax 请求，目标 URL：", 'http://localhost:5000/api/query/news/' + newsId);
+            $.ajax({
+                url: 'http://localhost:5000/api/query/news/' + newsId,
+                type: 'GET',
+                dataType: 'json',
+                success: function (res) {
+                    console.log("新闻详情请求成功，返回数据：", res);
+
+                    if (res.success && res.data) {
+                        var news = res.data;
+                        // 填充页面内容
+                        $("#newsTitle").text(news.title);
+                        $("#newsInfo").text(`[${news.date}] 来源：${news.source}`);
+                        $("#newsContent").html(news.content);
+                        document.title = news.title + " - 邱氏集团";
+                    } else {
+                        // 新闻不存在时的提示
+                        $("#newsTitle").text("新闻不存在");
+                        $("#newsInfo").text("");
+                        $("#newsContent").html(`<p>未找到 ID 为 ${newsId} 的新闻，请检查链接</p>`);
+                    }
+                },
+                error: function (err) {
+                    console.error("新闻详情请求失败，错误：", err);
+                    // 请求失败时的提示
+                    $("#newsTitle").text("加载失败");
+                    $("#newsInfo").text("");
+                    $("#newsContent").html("<p>网络异常或服务器错误，请稍后重试</p>");
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

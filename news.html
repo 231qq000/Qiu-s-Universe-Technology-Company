@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邱氏集团-新闻动态</title>
+    <link rel="shortcut icon" href="img/logo.png" type="image/png">
+    <meta name="description" content="邱氏集团宇宙科技领域最新动态、技术突破、行业资讯等内容">
+    <meta name="keywords" content="邱氏集团,宇宙科技,航天新闻,星际探索,航天器研发,卫星技术">
+    <!-- CSS 资源引入 -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .newsye {
+            padding: 40px 0;
+            background-color: #f8fafc;
+            min-height: calc(100vh - 200px);
+        }
+
+        .col-md-3 ul {
+            background: linear-gradient(180deg, #165DFF 0%, #0F172A 100%);
+            border-radius: 8px;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(22, 93, 255, 0.2);
+        }
+
+        .col-md-3 ul li {
+            list-style: none;
+            margin: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .col-md-3 ul li a {
+            color: #E2E8F0;
+            font-size: 15px;
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+        }
+
+        .col-md-3 ul li:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .col-md-3 ul li:hover a {
+            color: #FFFFFF;
+        }
+
+        .news-col9 {
+            padding-left: 30px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .news-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(22, 93, 255, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            box-shadow: 0 12px 35px rgba(22, 93, 255, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .news-card-image {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 200px;
+        }
+
+        .news-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .news-card:hover .news-card-image img {
+            transform: scale(1.05);
+        }
+
+        .news-card-content {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card-content span {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .news-card-content h3 {
+            color: #1e293b;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 12px;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+
+        .news-card-content p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .news-card-content .read-more {
+            display: inline-flex;
+            align-items: center;
+            color: #165DFF;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .news-card-content .read-more i {
+            margin-left: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card-content .read-more:hover {
+            color: #0051FF;
+        }
+
+        .news-card-content .read-more:hover i {
+            transform: translateX(4px);
+        }
+
+        .pagination {
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .pagination li a {
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .pagination li a:hover {
+            background-color: #165DFF;
+            color: #FFF;
+            border-color: #165DFF;
+        }
+
+        .pagination li.disabled a {
+            color: #94a3b8;
+            background-color: #f1f5f9;
+            border-color: #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        .pagination li.disabled a:hover {
+            background-color: #f1f5f9;
+            color: #94a3b8;
+            border-color: #e2e8f0;
+        }
+    </style>
+    <script src="js/jquery-1.8.3.min.js"></script>
+    <script type="text/javascript" src="./js/common.js"></script>
+    <script src="js/html.js"></script>
+</head>
+
+<body>
+
+    <!-- 头部导航 -->
+    <header id="header">
+        <script>html_header(document);</script>
+    </header>
+    <div class="newsye">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <ul>
+                        <script>
+                            // 模拟新闻分类（可根据实际接口调整）
+                            var newsCategory = [
+                                { id: 1, name: "企业动态" },
+                                { id: 2, name: "技术突破" },
+                                { id: 3, name: "行业资讯" },
+                                { id: 4, name: "合作交流" }
+                            ];
+                            window.news_newCategory = newsCategory;
+
+                            var categoryId = getQueryVariable("categoryId");
+                            for (let i = 0; i < window.news_newCategory.length; i++) {
+                                if (categoryId == window.news_newCategory[i].id.toString()) {
+                                    document.write('<li><a href="?categoryId=' + window.news_newCategory[i].id + '" style="color: #FFFFFF;font-weight: bold;">' + window.news_newCategory[i].name + '</a></li>')
+                                } else {
+                                    document.write('<li><a href="?categoryId=' + window.news_newCategory[i].id + '">' + window.news_newCategory[i].name + '</a></li>')
+                                }
+                            }
+                        </script>
+                    </ul>
+                </div>
+                <div class="col-md-9 news-col9">
+                    <div class="news-grid">
+                        <script>
+                            // 新闻数据（包含更详细的内容）
+                            var newsList = [
+                                {
+                                    id: "101",
+                                    pic: "邱1.png",
+                                    date: "2025-09-15",
+                                    title: "邱氏集团成功发射新一代通信卫星",
+                                    summary: "邱氏集团在深空通信领域取得重大突破，成功发射新一代通信卫星，为星际探索提供更强大的通信支持。新一代通信卫星采用最新的量子通信技术，可实现超远距离的稳定通信。",
+                                    content: "这颗新一代通信卫星配备了最新研发的量子通信系统，能够实现星际间的高速稳定通信，信号延迟降至毫秒级。同时，卫星还搭载了多项创新技术，包括智能天线阵列、深空信号增强器等。"
+                                },
+                                {
+                                    id: "102",
+                                    pic: "邱2.png",
+                                    date: "2025-09-10",
+                                    title: "星际探索5.0系统通过国际航天质量认证",
+                                    summary: "邱氏集团自主研发的星际探索5.0系统通过国际航天质量体系认证，标志着我国航天技术迈上新台阶。该系统在可靠性和创新性方面获得高度评价。",
+                                    content: "星际探索5.0系统是邱氏集团投入巨资研发的新一代航天控制系统，采用AI智能控制技术，可实现航天器的自主导航和任务规划。该系统已成功应用于多个深空探测项目。"
+                                },
+                                {
+                                    id: "103",
+                                    pic: "邱3.png",
+                                    date: "2025-09-05",
+                                    title: "深空探测器首次捕获外太阳系信号",
+                                    summary: "邱氏集团研发的深空探测器成功捕获外太阳系信号，为人类探索宇宙奥秘提供重要数据支持。这是人类首次接收到如此远距离的宇宙信号。",
+                                    content: "这次信号捕获使用了邱氏集团最新研发的超灵敏信号接收系统，能够探测到极其微弱的宇宙电磁波。初步分析显示，这些信号来自一个距离地球约40光年的星系。"
+                                },
+                                {
+                                    id: "104",
+                                    pic: "邱4.png",
+                                    date: "2025-08-30",
+                                    title: "邱氏集团启动星际移民技术研究",
+                                    summary: "邱氏集团正式启动星际移民技术研究项目，致力于解决人类在其他星球长期生存的关键技术问题。该项目将整合全球顶尖科研力量。",
+                                    content: "星际移民技术研究项目涵盖了生态循环系统、人工重力技术、辐射防护等多个领域。邱氏集团计划在未来五年内建成首个地外生态实验站。"
+                                }
+                            ];
+                            window.news_news = newsList;
+
+                            for (let j = 0; j < window.news_news.length; j++) {
+                                let news = window.news_news[j];
+                                let newsHtml = `
+                                    <div class="news-card">
+                                        <a href="news_detail.html?id=${news.id}" class="news-card-image">
+                                            <img src="img/${news.pic}" alt="${news.title}">
+                                        </a>
+                                        <div class="news-card-content">
+                                            <span>[ ${news.date} ]</span>
+                                            <h3>${news.title}</h3>
+                                            <p>${news.summary}</p>
+                                            <a href="news_detail.html?id=${news.id}" class="read-more">
+                                                了解详情 <i class="fa fa-angle-right"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                `;
+                                document.write(newsHtml);
+                            }
+                        </script>
+                    </div>
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination pagination-lg">
+                            <li class="disabled">
+                                <a href="#" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            <li><a href="news.html" style="background:#165DFF; color: #FFF;">1</a></li>
+                            <li><a href="#">2</a></li>
+                            <li><a href="#">3</a></li>
+                            <li><a href="#">4</a></li>
+                            <li><a href="#">5</a></li>
+                            <li><a href="#">6</a></li>
+                            <li class="dinone"><a href="#">7</a></li>
+                            <li class="dinone"><a href="#">8</a></li>
+                            <li class="dinone"><a href="#">9</a></li>
+                            <li class="dinone"><a href="#">10</a></li>
+                            <li><a href="#">...</a></li>
+                            <li>
+                                <a href="#" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="margin-top: 0;" id="footer">
+        <script>html_footer(document);</script>
+    </footer>
+
+    <!-- 在线客服 -->
+    <div class="izl-rmenu">
+        <a class="consult" target="_blank">
+            <div class="phone" style="display:none;">400-123-4567</div>
+        </a>
+        <a class="cart">
+            <div class="pic"></div>
+        </a>
+        <a href="javascript:void(0)" class="btn_top" style="display: block;"></a>
+    </div>
+    <a target="_blank" href="http://wpa.qq.com/msgrd?v=3&uin=123456&site=qq&menu=yes" id="udesk-feedback-tab"
+        class="udesk-feedback-tab-left" style="display: block; background-color: #165DFF;"></a>
+
+    <!-- JS 资源引入 -->
+    <script src="js/jquery-1.11.1.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/main.min.js"></script>
+</body>
+
+</html>

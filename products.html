@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邱氏集团 - 宇宙科技核心产品</title>
+    <link rel="shortcut icon" href="img/邱1.png" type="image/png">
+    <meta name="description" content="邱氏集团核心产品：星际探索全链路系统、航天器定制平台、卫星应用解决方案等宇宙科技装备">
+    <meta name="keywords" content="邱氏集团,星际探索全链路系统,航天器,卫星系统,宇宙科技装备,星际探索5.0系统">
+    <!-- CSS 资源引入 -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <!-- 新增科技感专属样式 -->
+    <style>
+        /* 产品分类栏美化 - 宇宙科技风格（新配色） */
+        .products-leul {
+            /* 科技蓝到深空黑的垂直渐变 */
+            background: linear-gradient(180deg, #165DFF 0%, #0F172A 100%);
+            border-radius: 8px;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(22, 93, 255, 0.2);
+        }
+
+        .products-leul h3 {
+            color: #FFFFFF;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .products-leli {
+            margin: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .products-leli a.Js-prod-a1 {
+            color: #E2E8F0;
+            font-size: 15px;
+            display: block;
+            padding: 10px 15px;
+        }
+
+        .products-leli:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .products-leli:hover a.Js-prod-a1 {
+            color: #FFFFFF;
+        }
+
+        .dropdown-item {
+            margin: 5px 15px;
+            border-radius: 4px;
+        }
+
+        .dropdown-item a {
+            color: #CBD5E1;
+            padding: 8px 15px;
+            display: block;
+            font-size: 14px;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .dropdown-item:hover a {
+            color: #FFFFFF;
+        }
+
+        /* 产品卡片美化 - 突出科技感与质感 */
+        #products .col-md-4 {
+            margin-bottom: 30px;
+        }
+
+        .products-border {
+            display: block;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(22, 93, 255, 0.12);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(22, 93, 255, 0.2);
+        }
+
+        .products-border img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .products-border:hover {
+            box-shadow: 0 12px 35px rgba(22, 93, 255, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .products-border:hover img {
+            transform: scale(1.05);
+        }
+
+        #products strong {
+            display: block;
+            color: #1E293B;
+            font-size: 16px;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        #products p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .products-aniu {
+            display: inline-block;
+            color: #165DFF;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 18px;
+            border: 1px solid #165DFF;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .products-aniu:hover {
+            background-color: #165DFF;
+            color: #FFF;
+            text-decoration: none;
+        }
+
+        .products-aniu i {
+            margin-left: 5px;
+        }
+    </style>
+    <script src="js/jquery-1.8.3.min.js"></script>
+    <script type="text/javascript" src="./js/common.js"></script>
+    <script src="js/html.js"></script>
+    <script type="text/javascript">
+        // 定义邱氏集团宇宙科技产品分类（父分类）
+        var categoryParent = [
+            { id: 1, name: "星际探索全链路系统" },
+            { id: 2, name: "航天器核心装备" },
+            { id: 3, name: "卫星应用解决方案" },
+            { id: 4, name: "星际探测设备" }
+        ];
+        window.products_categoryParent = categoryParent;
+
+        // 定义产品分类子项（对应父分类ID）
+        var categoryChildMap = {
+            1: [
+                { id: 11, name: "星际探索5.0系统" },
+                { id: 12, name: "柔性研发生产服务系统" },
+                { id: 13, name: "数字化定制管理系统" }
+            ],
+            2: [
+                { id: 21, name: "载人航天器零部件" },
+                { id: 22, name: "无人探测航天器平台" },
+                { id: 23, name: "航天器动力系统" }
+            ],
+            3: [
+                { id: 31, name: "通信卫星整体方案" },
+                { id: 32, name: "遥感卫星应用系统" },
+                { id: 33, name: "卫星地面接收设备" }
+            ],
+            4: [
+                { id: 41, name: "深空探测器" },
+                { id: 42, name: "星际环境监测设备" },
+                { id: 43, name: "太空资源勘探装备" }
+            ]
+        };
+    </script>
+</head>
+
+<body>
+    <!-- 头部导航 -->
+    <header id="header">
+        <script>html_header(document);</script>
+    </header>
+
+    <!-- 产品页面主体 -->
+    <div class="products-yemian" style="padding: 40px 0; background-color: #F8FAFC;">
+        <div class="container">
+            <div class="row">
+                <!-- 左侧产品分类菜单 -->
+                <div class="col-md-3 col-sm-4 products-leul" id='productMenu'>
+                    <script>
+                        var categoryHtml = "";
+                        categoryHtml += '<h3>邱氏宇宙科技产品系列</h3>';
+                        for (let i = 0; i < window.products_categoryParent.length; i++) {
+                            let parentId = window.products_categoryParent[i].id;
+                            categoryHtml += '\
+							<ul class="tarr dropdown" >\
+								<li class="products-leli" data-toggle="collapse" data-parent="#accordion" href="#collapseOne' + parentId + '">\
+									<a class="Js-prod-a1">' + window.products_categoryParent[i].name + '<span class="caret"></span></a>\
+								</li>\
+								<div id="collapseOne' + parentId + '" class="panel-collapse collapse">\
+						';
+                            // 加载对应父分类的子项
+                            let categoryChild = categoryChildMap[parentId] || [];
+                            for (let j = 0; j < categoryChild.length; j++) {
+                                categoryHtml += '<li class="dropdown-item"><a>' + categoryChild[j].name + '</a></li>';
+                            }
+                            categoryHtml += '</div></ul>';
+                        }
+                        document.getElementById("productMenu").innerHTML = categoryHtml;	
+                    </script>
+                </div>
+
+                <!-- 右侧产品展示区 -->
+                <div class="col-md-9">
+                    <div class="row" id="products">
+                        <script>
+                            // 定义邱氏集团核心产品数据（关联img文件夹中的邱1-邱7素材）
+                            var products = [
+                                {
+                                    id: 101,
+                                    name: "星际探索5.0系统",
+                                    pic: "邱1.png",
+                                    style: "荣获3项国际航天专利，整合研发、生产、运维全流程，支持多类型航天器定制开发"
+                                },
+                                {
+                                    id: 102,
+                                    name: "无人探测航天器平台",
+                                    pic: "邱2.png",
+                                    style: "适配深空探测任务，搭载高精度导航与环境感知系统，已通过国际航天安全认证"
+                                },
+                                {
+                                    id: 103,
+                                    name: "通信卫星整体方案",
+                                    pic: "邱3.png",
+                                    style: "覆盖全球低轨通信网络，支持超高速数据传输，服务于航天通信、应急救援等场景"
+                                },
+                                {
+                                    id: 104,
+                                    name: "柔性研发生产服务系统",
+                                    pic: "邱4.png",
+                                    style: "国内首创航天柔性生产模式，实现航天器零部件快速迭代，生产效率提升40%"
+                                },
+                                {
+                                    id: 105,
+                                    name: "深空探测器",
+                                    pic: "邱5.png",
+                                    style: "搭载新型深空探测载荷，可探测太阳系外天体环境，为星际资源勘探提供数据支撑"
+                                },
+                                {
+                                    id: 106,
+                                    name: "卫星地面接收设备",
+                                    pic: "邱6.png",
+                                    style: "高灵敏度信号接收技术，兼容多型号卫星数据格式，广泛应用于气象、测绘领域"
+                                },
+                                {
+                                    id: 107,
+                                    name: "航天器动力系统",
+                                    pic: "邱7.png",
+                                    style: "高效环保推进技术，续航能力提升50%，适配载人/无人航天器，通过严苛太空环境测试"
+                                }
+                            ];
+
+                            var htmlStr = "";
+                            for (let k = 0; k < products.length; k++) {
+                                // 确保链接正确包含产品ID参数
+                                htmlStr += '<div class="col-md-4 col-sm-4">\
+                            <a href="products_detail.html?id=' + products[k].id + '" class="products-border">\
+                                <img src="img/' + products[k].pic + '" alt="' + products[k].name + '" title="' + products[k].name + '">\
+                            </a>\
+                            <strong>' + products[k].name + '</strong>\
+                            <p>' + products[k].style + '</p>\
+                            <p>\
+                                <a href="products_detail.html?id=' + products[k].id + '" class="products-aniu">了解更多 <i class="fa fa-angle-right"></i></a>\
+                            </p>\
+                        </div>';
+                            }
+                            document.getElementById("products").innerHTML = htmlStr;
+
+                            // 测试代码：验证每个链接是否正确生成
+                            console.log("生成的产品链接:");
+                            products.forEach(product => {
+                                console.log(`产品ID: ${product.id}, 链接: products_detail.html?id=${product.id}`);
+                            });
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer style="margin-top: 0; background-color: #0F172A; color: #E2E8F0; padding: 30px 0;" id="footer">
+        <script>html_footer(document);</script>
+    </footer>
+
+    <!-- 在线客服与回到顶部 -->
+    <div id="qqmodel">
+        <script>html_qqmodel(document);</script>
+    </div>
+
+    <!-- JS 资源引入 -->
+    <script src="js/jquery-1.11.1.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/main.min.js"></script>
+    <!-- 新增产品分类折叠交互 -->
+    <script>
+        // 默认展开第一个产品分类
+        $(document).ready(function () {
+            $("#collapseOne1").addClass("in");
+            // 分类点击高亮
+            $(".products-leli").click(function () {
+                $(".products-leli").removeClass("active");
+                $(this).addClass("active");
+            });
+        });
+    </script>
+</body>
+
+</html>

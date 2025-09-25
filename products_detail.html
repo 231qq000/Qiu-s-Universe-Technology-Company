@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邱氏集团 - 产品详情</title>
+    <link rel="shortcut icon" href="img/邱1.png" type="image/png">
+    <meta name="description" content="邱氏集团宇宙科技产品详细参数与介绍">
+    <meta name="keywords" content="邱氏集团,宇宙科技产品,产品详情,星际探索系统,航天器">
+    <!-- CSS 资源引入 -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .detail-container {
+            padding: 60px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .detail-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .detail-left {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .detail-right {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            /* 水平居中 */
+            align-items: center;
+            /* 垂直居中 */
+        }
+
+        .detail-right img {
+            max-width: 90%;
+            /* 增大图片尺寸 */
+            max-height: 500px;
+            /* 限制最大高度 */
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .detail-right img:hover {
+            transform: translateY(-5px);
+            /* 悬停效果 */
+        }
+
+        h2 {
+            color: #0f172a;
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 2.2rem;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+
+        p {
+            color: #475569;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .param-title {
+            font-weight: 600;
+            color: #0f172a;
+            margin-top: 30px;
+            font-size: 1.3rem;
+        }
+
+        .param-content {
+            padding: 15px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+    </style>
+    <!-- JS 引入顺序：先 jQuery，再公共函数，最后页面逻辑 -->
+    <script src="js/jquery-1.8.3.min.js"></script>
+    <script src="js/common.js"></script> <!-- 包含 getQueryVariable 函数 -->
+    <script src="js/html.js"></script>
+</head>
+
+<body>
+    <!-- 头部导航 -->
+    <header id="header">
+        <script>html_header(document);</script>
+    </header>
+
+    <!-- 产品详情主体 -->
+    <div class="detail-container">
+        <div class="container">
+            <div class="detail-content">
+                <!-- 左侧产品详情文字区 -->
+                <div class="detail-left">
+                    <h2 id="productName">产品加载中...</h2>
+                    <p id="productDesc">正在获取产品描述...</p>
+
+                    <p class="param-title">产品核心参数</p>
+                    <div id="coreParams" class="param-content">加载中...</div>
+
+                    <p class="param-title">企业使命与理念</p>
+                    <div id="missionVision" class="param-content">加载中...</div>
+                </div>
+
+                <!-- 右侧产品图片区 -->
+                <div class="detail-right">
+                    <img id="productImg" src="img/邱氏集团logo图2.png" alt="产品图片" style="width: auto; height: auto;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer style="margin-top: 60px; background-color: #0f172a; color: #e2e8f0; padding: 30px 0;" id="footer">
+        <script>html_footer(document);</script>
+    </footer>
+
+    <!-- 页面逻辑脚本 -->
+    <script>
+        $(document).ready(function () {
+            console.log("页面已就绪，开始请求产品数据");
+
+            // 从 URL 提取产品 ID（复用 common.js 中的函数）
+            var productId = getQueryVariable("id");
+            console.log("提取到的产品 ID：", productId);
+
+            // 发送 Ajax 请求到后端
+            $.ajax({
+                url: 'http://localhost:5000/api/query/product/' + productId,
+                type: 'GET',
+                dataType: 'json',
+                success: function (res) {
+                    console.log("请求成功，返回数据：", res);
+
+                    if (res.success && res.data) {
+                        var product = res.data;
+                        // 填充页面内容（支持 HTML 格式，如 <br> 换行）
+                        $("#productName").text(product.name);
+                        $("#productDesc").text(product.comment);
+                        $("#coreParams").html(product.core_params); // 用 html() 解析 <br>
+                        $("#missionVision").html(product.mission_vision); // 用 html() 解析 <br>
+                        $("#productImg").attr("src", product.img).attr("alt", product.name);
+                        document.title = "邱氏集团 - " + product.name;
+                    } else {
+                        $("#productName").text("产品不存在");
+                        $("#productDesc").text("未找到 ID 为 " + productId + " 的产品");
+                    }
+                },
+                error: function (err) {
+                    console.error("请求失败，错误信息：", err);
+                    $("#productName").text("加载失败");
+                    $("#productDesc").text("网络异常，请稍后重试");
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

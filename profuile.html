@@ -1,0 +1,168 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>马克森橱柜-公司介绍</title>
+    <link rel="shortcut icon" href="img/邱氏集团.png" type="images/x-5b">
+    <meta name="description" content="">
+    <meta name="keywords" content="公司介绍,发展历程,企业文化,家具定制,定制家具,合肥全屋定制,家具品牌,合肥定制家具,全屋定制家具">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <!-- CSS 引入 -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <!-- 先引入 jQuery，保证 html.js 中 Ajax 可用 -->
+    <script src="js/jquery-1.8.3.min.js"></script>
+    <script type="text/javascript" src="./js/common.js"></script>
+    <!-- 引入 html.js（包含 html_footer 函数） -->
+    <script src="js/html.js"></script>
+    <link rel="stylesheet" href="http://bdimg.share.baidu.com/static/api/css/slide_share.css?v=855af98e.css">
+</head>
+
+<body>
+    <!-- 头部：调用 html_header 动态生成 -->
+    <header id="header">
+        <script>html_header(document);</script>
+    </header>
+
+    <div class="gjianjie">
+        <!-- 轮播图开始 -->
+        <div id="carousel-example-generic" class="carousel slide" data-ride="carousel">
+            <ol class="carousel-indicators">
+                <li data-target="#carousel-example-generic" data-slide-to="0" class="active"></li>
+                <li data-target="#carousel-example-generic" data-slide-to="1"></li>
+            </ol>
+            <div class="carousel-inner" role="listbox">
+                <div class="item active">
+                    <img src="img\profuile1.png" alt="轮播图1">
+                </div>
+                <div class="item">
+                    <img src="img\profuile2.png" alt="轮播图2">
+                </div>
+            </div>
+            <a class="left carousel-control" href="#carousel-example-generic" role="button" data-slide="prev">
+                <span class="glyphicon glyphicon-chevron-left"></span>
+            </a>
+            <a class="right carousel-control" href="#carousel-example-generic" role="button" data-slide="next">
+                <span class="glyphicon glyphicon-chevron-right"></span>
+            </a>
+        </div>
+        <!-- 轮播图结束 -->
+        <div class="container">
+            <div id="container"></div>
+        </div>
+    </div>
+
+    <div class="pr_rongyv">
+        <div class="container">
+            <h2>荣誉资质</h2>
+            <div class="row" id="honour">
+                <div class="col-md-3">
+                    <h3>2005年9月17日</h3>
+                    <p>“马克森地板”荣获中国林产工业协会颁发的“中国地板行业市场影响力”优秀品牌</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部：调用 html_footer 动态生成 -->
+    <footer style="margin-top: 0;" id="footer">
+        <script>html_footer(document);</script>
+    </footer>
+
+    <!-- 在线客服：调用 html_qqmodel 动态生成（若需） -->
+    <div id="qqmodel">
+        <script>html_qqmodel(document);</script>
+    </div>
+
+    <!-- 外部 JS 引入（顺序：jQuery → Bootstrap → 自定义 JS） -->
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/main.min.js"></script>
+
+    <!-- 荣誉资质数据加载（后端渲染版） -->
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // 发送 Ajax 请求到后端接口
+            $.ajax({
+                url: 'http://localhost:5000/api/query/profuilezizhi',
+                type: 'GET',
+                dataType: 'json',
+                success: function (res) {
+                    const zizhiList = res.data || []; // 从响应中取数据列表
+                    let honourHtml = '';
+
+                    if (zizhiList.length > 0) {
+                        // 循环生成荣誉资质 HTML
+                        zizhiList.forEach(item => {
+                            honourHtml += `
+                            <div class="col-md-3">
+                                <h3>${item.time || '暂无时间'}</h3>
+                                <p>${item.content || '暂无内容'}</p>
+                            </div>
+                        `;
+                        });
+                    } else {
+                        // 无数据时的提示
+                        honourHtml = '<div class="col-md-12 text-center">暂无荣誉资质数据</div>';
+                    }
+
+                    // 将生成的 HTML 插入页面
+                    document.getElementById("honour").innerHTML = honourHtml;
+                },
+                error: function (err) {
+                    // 请求失败时的错误提示
+                    console.error("荣誉资质请求失败：", err);
+                    document.getElementById("honour").innerHTML = `<div class="col-md-12 text-center text-danger">
+                    数据获取失败：${err.responseJSON?.error || '网络异常，请稍后重试'}
+                </div>`;
+                }
+            });
+        });
+    </script>
+
+    <!-- 企业信息数据加载（最终版） -->
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: 'http://localhost:5000/api/query/companyinfo', // 后端全量查询接口
+                type: 'GET',
+                dataType: 'json',
+                success: function (res) {
+                    console.log("后端返回数据：", res); // 控制台打印数据，便于调试
+
+                    if (res.success && res.data && res.data.length > 0) {
+                        let html = '';
+                        res.data.forEach(item => {
+                            // 严格匹配数据库字段：title、content、img_url
+                            html += `
+                            <div class="row gjianjie-jiesao">
+                                <div class="col-md-6">
+                                    <h2>${item.title || '暂无标题'}</h2>
+                                    <p>${item.content || '暂无内容'}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <img class="img1 img-responsive" 
+                                         src="${item.img_url || 'img/default.png'}" 
+                                         alt="${item.title || '企业图片'}">
+                                </div>
+                            </div>
+                        `;
+                        });
+                        $('#container').html(html);
+                    } else {
+                        $('#container').html('<div class="text-center">暂无企业信息数据</div>');
+                    }
+                },
+                error: function (err) {
+                    console.error("请求失败，错误详情：", err);
+                    $('#container').html(`<div class="text-center text-danger">
+                    数据获取失败：${err.responseJSON?.error || '网络异常，请检查后端服务'}
+                </div>`);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

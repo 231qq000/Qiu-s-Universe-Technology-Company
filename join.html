@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>邱氏集团-招商</title>
+    <link rel="shortcut icon" href="img/logo.png" type="image/png">
+    <meta name="description" content="邱氏集团宇宙科技领域合作伙伴招募，涵盖星际探索、航天器研发、卫星应用等合作方向，共享航天科技红利">
+    <meta name="keywords" content="邱氏集团,宇宙科技合作,航天招商,星际探索加盟,航天器研发合作,卫星应用伙伴">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <!-- jQuery文件。务必在bootstrap.min.js 之前引入 -->
+    <script src="js/jquery-1.11.1.js"></script>
+    <script src="js/jquery-1.8.3.min.js"></script>
+    <script type="text/javascript" src="./js/common.js"></script>
+    <script src="js/html.js"></script>
+    <script>
+        // 这里假设没有后端接口，模拟数据
+        var netJoinPage = {
+            banner: "img/join_banner.png", // 假设banner图路径
+            market_left: "<p>当前全球政治经济格局下，宇宙探索已成为各国科技竞争核心领域，中国凭借稳定的政策支持与技术积累，在航天器研发、卫星应用、深空探测等领域实现跨越式发展，强力拉动宇宙科技产业高速增长。</p>",
+            market_rigth: "<p>随着商业航天市场开放，消费者（企业级客户）需求从“基础航天服务”向“定制化星际解决方案”升级，如卫星通信、太空资源勘探、月球基地配套等新兴领域，市场规模预计未来5年将突破万亿。</p><p>行业现状呈现“技术为王、品牌突围”趋势：多数企业聚焦技术研发与设备生产，虽核心技术已追平国际水平，但具备全链路服务能力与全球品牌影响力的企业仍属少数，邱氏集团凭借“星际探索全链路系统”与国际认证优势，正引领行业格局重塑。</p>",
+            qiye_left: "<p>邱氏宇宙科技有限公司，是全球宇宙探索的创导者、国内首家推出“星际探索全链路系统”的大型科技企业，业务涵盖航天器研发、卫星系统部署、深空探测设备制造、星际通信解决方案四大核心板块。</p><ul><li>拥有全球领先的航天研发基地（3大核心基地）与智能化生产体系，引入国际顶尖航天设备，自主开发“星际探索5.0系统”，实现从技术研发到航天器生产的全流程智能化管理。</li><li>荣获“全球航天创新企业”“星际探索领军品牌”“宇宙科技十大影响力企业”等国际殊荣，通过“国际航天质量体系认证”“星际探索安全体系认证”等权威认证。</li><li>累计获得国际航天专利28项，核心产品服务于国内外30+航天项目，包括深空探测器研发、低轨通信卫星组网、月球探测配套设备供应等。</li></ul>",
+            qiye_right: "<img src='img/join1.png' alt='星际探索5.0系统' style='max-width:100%;height:auto;'>",
+            zhaoshang_left: "<h4>合作筹备期支持</h4><ul><li>宇宙科技市场调研与区域需求分析</li><li>合作模式定制（代理/分销/项目共建）</li><li>投资成本核算与收益预期评估</li><li>本地化团队技术培训与资质对接</li></ul>",
+            zhaoshang_center: "",
+            zhaoshang_right: "<h4>合作运营期支持</h4><ul><li>品牌形象统一策划与宣传物料支持</li><li>项目营销方案定制与客户资源对接</li><li>航天器/卫星设备技术参数共享与适配指导</li><li>大型航天展会与行业活动联合参与</li></ul><h4 style='margin-top:20px;'>售后无忧保障</h4><ul><li>7×24小时航天技术售后专员响应</li><li>设备故障现场鉴定与远程技术支持</li><li>核心部件先行赔付与快速替换服务</li><li>年度技术升级与系统迭代免费对接</li></ul>",
+            join_left: "<h4>核心合作对象</h4><ul><li>航天科技、卫星应用、高端装备制造领域企业</li><li>具备区域市场资源与政企合作能力的机构</li><li>有志于宇宙科技领域，具备资金与技术储备的团队</li></ul><h4 style='margin-top:20px;'>基本合作要求</h4><ul><li>认同邱氏集团“探索宇宙边界，赋能星际未来”的品牌理念</li><li>具备良好商业信用与行业口碑，无不良经营记录</li><li>在当地拥有较强的市场运作能力与政企人脉资源</li><li>具备足额资金实力（区域代理需500万+启动资金）</li><li>拥有10人以上技术或营销团队，可接受邱氏统一培训</li></ul>",
+            join_right: "<img src='img/join2.png' alt='无人探测航天器' style='max-width:100%;height:auto;'>",
+            product_left: "<img src='img/join3.png' alt='通信卫星整体方案' style='max-width:100%;height:auto;'><p class='text-center mt-2 font-weight-bold'>通信卫星整体方案</p>",
+            product_right: "<img src='img/join4.png' alt='航天器动力系统' style='max-width:100%;height:auto;'><p class='text-center mt-2 font-weight-bold'>航天器动力系统</p>"
+        };
+        window.profuile_netJoinPage = netJoinPage;
+    </script>
+</head>
+
+<body>
+    <!--header头部-->
+    <header id="header">
+        <script>html_header(document);</script>
+    </header>
+    <div class="joinyemian">
+        <div class="join-banner">
+            <div class="banner_img">
+                <script>document.write('<img src="img/join主图.png">')</script>
+            </div>
+            <ul class="join_sul">
+                <li><a href="#shichang">市场<br>分析</a></li>
+                <li><a href="#qiye">企业<br>介绍</a></li>
+                <li><a href="#zhaoq">招商<br>优势</a></li>
+                <li><a href="#jiamen">加盟<br>条件</a></li>
+                <li><a href="#chanqin">产品<br>展示</a></li>
+                <li><a href="#jiaru">加入<br>我们</a></li>
+            </ul>
+        </div>
+        <div class="container">
+            <div class="row">
+                <a href="" name="shichang"></a>
+                <h3><i>1</i> 行情市场分析</h3>
+                <div class="col-md-6">
+                    <script>document.write(window.profuile_netJoinPage.market_left)</script>
+                </div>
+                <div class="col-md-6">
+                    <script>document.write(window.profuile_netJoinPage.market_rigth)</script>
+                </div>
+            </div>
+            <div class="row">
+                <a href="" name="qiye"></a>
+                <h3><i>2</i> 企业介绍及荣耀</h3>
+                <div class="col-md-6">
+                    <script>document.write(window.profuile_netJoinPage.qiye_left)</script>
+                </div>
+                <div class="col-md-6">
+                    <script>document.write(window.profuile_netJoinPage.qiye_right)</script>
+                </div>
+            </div>
+            <div class="row">
+                <a href="" name="zhaoq"></a>
+                <h3><i>3</i> 招商优势</h3>
+                <div class="col-md-5">
+                    <script>document.write(window.profuile_netJoinPage.zhaoshang_left)</script>
+                </div>
+                <div class="col-md-2">
+                    <script>document.write(window.profuile_netJoinPage.zhaoshang_center)</script>
+                </div>
+                <div class="col-md-5">
+                    <script>document.write(window.profuile_netJoinPage.zhaoshang_right)</script>
+                </div>
+            </div>
+            <div class="row">
+                <a href="" name="jiamen"> </a>
+                <h3><i>4</i> 加盟条件</h3>
+                <div class="col-md-7">
+                    <script>document.write(window.profuile_netJoinPage.join_left)</script>
+                </div>
+                <div class="col-md-5">
+                    <script>document.write(window.profuile_netJoinPage.join_right)</script>
+                </div>
+            </div>
+            <div class="row" style="margin-bottom: 20px;">
+                <a href="" name="chanqin"></a>
+                <h3><i>5</i> 产品展示</h3>
+                <div class="col-md-6">
+                    <script>document.write(window.profuile_netJoinPage.product_left)</script>
+                </div>
+                <div class="col-md-6">
+                    <script>document.write(window.profuile_netJoinPage.product_right)</script>
+                </div>
+            </div>
+        </div>
+        <a href="" name="jiaru"></a>
+        <h3><i>6</i>加入我们 </h3>
+        <div class="about_form">
+            <div class="container">
+                <form action="">
+                    <h2 style="font-size:20px;">我要加盟</h2>
+                    <div class="hrs"></div>
+                    <ul>
+                        <li class="row">
+                            <div class="col-md-6 uname">
+                                <span>您的姓名 : <b></b> </span>
+                                <input type="text">
+                            </div>
+                            <div class="col-md-6 phone">
+                                <span>您的手机号 : <b></b> </span>
+                                <input type="text">
+                            </div>
+                        </li>
+                        <li class="uemil">
+                            <span>您的邮箱 : <b></b> </span>
+                            <input type="text">
+                        </li>
+                        <li>
+                            <span class="condition">您的条件 :</span>
+                            <!-- 给textarea添加class，方便后续获取值 -->
+                            <textarea style="resize:none" rows="7" cols="30" class="condition_text"></textarea>
+                        </li>
+                        <li>
+                            <p><input class="about_form_submit" type="submit"></p>
+                        </li>
+                    </ul>
+                </form>
+            </div>
+        </div>
+    </div>
+    <footer style="margin-top: 0;" id="footer">
+        <script>html_footer(document);</script>
+    </footer>
+    <!--回到顶部-->
+    <!--在线客服-->
+    <!--qq聊天代码部分begin-->
+    <div id="qqmodel">
+        <script>html_qqmodel(document);</script>
+    </div>
+    <!--qq聊天代码部分end-->
+    <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+    <script src="js/bootstrap.min.js"></script>
+    <!--自己写的js-->
+    <script src="js/main.min.js"></script>
+    <script>
+        //   <!--验证用户名-->
+        var uname = document.querySelector('.uname>input');
+        var namePtxt = document.querySelector('.uname>span>b');
+        uname.onfocus = function () {//获取焦点时
+            namePtxt.innerHTML = "请输入您的姓名";
+            namePtxt.style.color = 'red';
+        };
+        //失去焦点 函数
+        function unameBlur() {
+            var reg = /^[\u4E00-\u9FA5A-Za-z]+$/;//汉字和字母
+            if (reg.test(uname.value)) {
+                namePtxt.innerHTML = "对了";
+                namePtxt.style.color = '#6cbe1f';
+                uname.style.border = 'solid 1px #6cbe1f';
+                return true;//验证通过返回 一个true  给最后点击提交时做准备  最后都返回true（通过）才通过
+            } else {
+                namePtxt.innerHTML = "格式错误,请输入姓名，不能有空格";
+                namePtxt.style.color = 'red';
+                return false;//验证不通过返回 一个false  给最后点击提交时做准备
+            }
+        }
+        uname.onblur = function () {//失去焦点时执行函数 键盘松开
+            unameBlur()
+        };
+        //    验证邮箱
+        var uemil = document.querySelector('.uemil>input');
+        var uemilPtxt = document.querySelector('.uemil>span>b');
+        uemil.onfocus = function () {//获取焦点时
+            uemilPtxt.innerHTML = '请输入电子邮箱';
+            uemilPtxt.style.color = 'red';
+        };
+        //    失去焦点 函数
+        function uemilBlur() {
+            var reg = /^[0-9a-zA-Z]+@[0-9a-zA-Z]{2,4}\.(com||cn)$/;
+            if (reg.test(uemil.value)) {
+                uemilPtxt.innerHTML = "可以";
+                uemilPtxt.style.color = '#6cbe1f';
+                uemil.style.border = 'solid 1px #6cbe1f';
+                return true;//验证通过返回 一个true  给最后点击提交时做准备  最后都返回true（通过）才通过
+            } else {
+                uemilPtxt.innerHTML = "请输入正确的电子邮箱格式";
+                uemilPtxt.style.color = 'red';
+                return false;//验证不通过返回 一个false  给最后点击提交时做准备
+            }
+        }
+        uemil.onblur = function () {//失去焦点 时
+            uemilBlur();//调用
+        };
+        //验证手机号
+        var phone = document.querySelector('.phone>input');
+        var phonePtxt = document.querySelector('.phone>span>b');
+        phone.onfocus = function () {
+            phonePtxt.innerHTML = '请输入手机号码';
+            phonePtxt.style.color = 'red';
+        };
+        function phoneBlur() {
+            var reg = /^1[3578][0-9]{9}$/;
+            if (reg.test(phone.value)) {
+                phonePtxt.innerHTML = "可以";
+                phonePtxt.style.color = '#6cbe1f';
+                phone.style.border = 'solid 1px #6cbe1f';
+                return true;
+            } else {
+                phonePtxt.innerHTML = "请输入正确的手机号码";
+                phonePtxt.style.color = 'red';
+                return false;
+            }
+        }
+        phone.onblur = function () {
+            phoneBlur();
+        };
+        var submit = document.querySelector('.about_form_submit');
+        submit.onclick = function (event) {
+            // 阻止表单默认提交行为，避免页面刷新
+            event.preventDefault();
+            if (!unameBlur() || !phoneBlur() || !uemilBlur()) {
+                alert('请确认信息是否完好');
+                return false;
+            } else {
+                // 调用发送请求的函数
+                submitMessage();
+            }
+        };
+
+        function submitMessage() {
+            var name = $('.uname input').val();
+            var phone = $('.phone input').val();
+            var email = $('.uemil input').val();
+            var condition = $('.condition_text').val();
+
+            var new_data = {
+                name: name,
+                phone: phone,
+                email: email,
+                content: condition
+            };
+
+            $.ajax({
+                url: 'http://127.0.0.1:5000/api/insert/mysql/joinform',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(new_data),
+                success: function (res) {
+                    // 只提示“提交成功！”，不再显示后端返回的内容
+                    alert('提交成功！');
+                },
+                error: function (err) {
+                    alert('提交失败，错误信息：' + err.responseText);
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

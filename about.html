@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta charset="utf-8">
+    <title>邱氏集团-关于</title>
+    <link rel="shortcut icon" href="img/邱1.png" type="image/png">
+    <meta name="description" content="邱氏集团是全球领先的宇宙科技企业，专注于星际探索、航天器研发、卫星应用及深空探测解决方案，致力于推动人类宇宙探索事业发展">
+    <meta name="keywords" content="邱氏集团,宇宙科技,星际探索,航天器研发,卫星应用,深空探测,航天企业,科技公司">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <!-- 百度地图 -->
+    <meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+    <meta name="keywords" content="百度地图,百度地图API，百度地图自定义工具，百度地图所见即所得工具" />
+    <meta name="description" content="百度地图API自定义地图，帮助用户在可视化操作下生成百度地图" />
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .iw_poi_title {
+            color: #165DFF;
+            font-size: 14px;
+            font-weight: bold;
+            overflow: hidden;
+            padding-right: 13px;
+            white-space: nowrap
+        }
+
+        .iw_poi_content {
+            font: 12px arial, sans-serif;
+            overflow: visible;
+            padding-top: 4px;
+            white-space: -moz-pre-wrap;
+            word-wrap: break-word
+        }
+
+        .about li {
+            padding-left: 10px;
+        }
+    </style>
+    <script type="text/javascript"
+        src="https://api.map.baidu.com/api?v=1.0&&type=webgl&ak=CkBXu5lNchbKiVbDFhnt0o5D9pT6ShRU"></script>
+
+    <!-- 其他无关脚本保留（jQuery、百度分享等） -->
+    <script src="js/jquery-1.8.3.min.js"></script>
+    <script type="text/javascript" src="./js/common.js"></script>
+    <script src="js/html.js"></script>
+    <script src="http://bdimg.share.baidu.com/static/api/js/share.js?v=89860593.js?cdnversion=488328"></script>
+    <link rel="stylesheet" href="http://bdimg.share.baidu.com/static/api/css/slide_share.css?v=855af98e.css">
+</head>
+
+<body>
+    <!--header头部-->
+    <header id="header">
+        <script>html_header(document);</script>
+    </header>
+    <div class="fbwh banner_img">
+        <img src="img\邱氏航天器.png" alt="邱氏集团宇宙科技总部全景">
+    </div>
+
+    <div class="container about">
+        <div class="row">
+            <div class="col-md-6" id="contact">
+                <!-- 联系信息将通过JS从后端获取并渲染 -->
+            </div>
+            <a href="" class="col-md-6">
+                <div id="dituContent"></div>
+            </a>
+        </div>
+    </div>
+
+    <div class="about_form">
+        <div class="container">
+            <form action="">
+                <h2>在线留言（宇宙科技合作/咨询）</h2>
+                <div class="hrs"></div>
+                <ul>
+                    <li class="row">
+                        <div class="col-md-6 uname">
+                            <span>您的姓名 : <b></b> </span>
+                            <input type="text">
+                        </div>
+                        <div class="col-md-6 phone">
+                            <span>您的手机号 : <b></b> </span>
+                            <input type="text">
+                        </div>
+                    </li>
+                    <li class="uemil">
+                        <span>您的邮箱 : <b></b> </span>
+                        <input type="text">
+                    </li>
+                    <li class="advice">
+                        <span>留言板内容 : <b></b> </span>
+                        <textarea class="message_board" style="resize:none" rows="7" cols="30"></textarea>
+                    </li>
+                    <li>
+                        <p><input class="about_form_submit" type="submit" value="提交合作需求"></p>
+                    </li>
+                </ul>
+            </form>
+        </div>
+    </div>
+    <footer style="margin-top: 0;" id="footer">
+        <!--footer-->
+        <script>html_footer(document);</script>
+    </footer>
+    <!--回到顶部-->
+    <!--在线客服-->
+    <!--qq聊天代码部分begin-->
+    <div id="qqmodel">
+        <script>html_qqmodel(document);</script>
+    </div>
+    <!--qq聊天代码部分end-->
+
+
+    <!-- jQuery文件。务必在bootstrap.min.js 之前引入 -->
+    <script src="js/jquery-1.11.1.js"></script>
+    <script src="js/jquery-1.8.3.min.js"></script>
+    <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+    <script src="js/bootstrap.min.js"></script>
+    <!--自己写的js-->
+    <script src="js/main.min.js"></script>
+    <script type="text/javascript">
+        function initMap() {
+            createMap();
+            setMapEvent();
+            addMapControl();
+        }
+
+        function createMap() {
+            // 新版命名空间：BMapGL.Map
+            var map = new BMapGL.Map("dituContent");
+            // 新版坐标类：BMapGL.Point
+            var point = new BMapGL.Point(117.674079, 24.524691);
+            map.centerAndZoom(point, 17);
+            window.map = map;
+        }
+
+        function setMapEvent() {
+            map.enableDragging();
+            map.enableScrollWheelZoom();
+            map.enableDoubleClickZoom();
+            map.enableKeyboard();
+        }
+
+        function addMapControl() {
+            // 新版缩放控件：BMapGL.NavigationControl
+            // var ctrl_nav = new BMapGL.NavigationControl({ anchor: BMAP_ANCHOR_TOP_LEFT, type: BMAP_NAVIGATION_CONTROL_LARGE });
+            // map.addControl(ctrl_nav);
+            // 新版缩略图控件已不支持，以下代码已注释
+            // var ctrl_ove = new BMapGL.OverviewMapControl({ anchor: BMAP_ANCHOR_BOTTOM_RIGHT, isOpen: 1 });
+            // map.addControl(ctrl_ove);
+            // 新版比例尺控件：BMapGL.ScaleControl
+            var ctrl_sca = new BMapGL.ScaleControl({ anchor: BMAP_ANCHOR_BOTTOM_LEFT });
+            map.addControl(ctrl_sca);
+        }
+
+        initMap();
+    </script>
+    <script>
+        // 验证用户名
+        var uname = document.querySelector('.uname>input');
+        var namePtxt = document.querySelector('.uname>span>b');
+        uname.onfocus = function () { // 获取焦点时
+            namePtxt.innerHTML = "请输入您的姓名";
+            namePtxt.style.color = 'red';
+        };
+        // 失去焦点函数
+        function unameBlur() {
+            var reg = /^[\u4E00-\u9FA5A-Za-z]+$/; // 汉字和字母
+            if (reg.test(uname.value)) {
+                namePtxt.innerHTML = "格式正确";
+                namePtxt.style.color = '#6cbe1f';
+                uname.style.border = 'solid 1px #6cbe1f';
+                return true; // 验证通过返回 一个true  给最后点击提交时做准备  最后都返回true（通过）才通过
+            } else {
+                namePtxt.innerHTML = "格式错误（仅支持汉字和字母）";
+                namePtxt.style.color = 'red';
+                return false; // 验证不通过返回 一个false  给最后点击提交时做准备
+            }
+        }
+        uname.onblur = function () { // 失去焦点时执行函数 键盘松开
+            unameBlur()
+        };
+        // 验证邮箱
+        var uemil = document.querySelector('.uemil>input');
+        var uemilPtxt = document.querySelector('.uemil>span>b');
+        uemil.onfocus = function () { // 获取焦点时
+            uemilPtxt.innerHTML = '请输入您的企业/个人邮箱';
+            uemilPtxt.style.color = 'red';
+        };
+        // 失去焦点函数
+        function uemilBlur() {
+            var reg = /^[0-9a-zA-Z]+@[0-9a-zA-Z]{2,4}\.(com||cn)$/;
+            if (reg.test(uemil.value)) {
+                uemilPtxt.innerHTML = "格式正确";
+                uemilPtxt.style.color = '#6cbe1f';
+                uemil.style.border = 'solid 1px #6cbe1f';
+                return true; // 验证通过返回 一个true  给最后点击提交时做准备  最后都返回true（通过）才通过
+            } else {
+                uemilPtxt.innerHTML = "请输入正确格式（例：xxx@company.com）";
+                uemilPtxt.style.color = 'red';
+                return false; // 验证不通过返回 一个false  给最后点击提交时做准备
+            }
+        }
+        uemil.onblur = function () { // 失去焦点 时
+            uemilBlur(); // 调用
+        };
+
+        // 验证手机号
+        var phone = document.querySelector('.phone>input');
+        var message_board = document.querySelector('.message_board');
+        var phonePtxt = document.querySelector('.phone>span>b');
+        phone.onfocus = function () {
+            phonePtxt.innerHTML = '请输入可联系的手机号';
+            phonePtxt.style.color = 'red';
+        };
+        function phoneBlur() {
+            var reg = /^1[3578][0-9]{9}$/;
+            if (reg.test(phone.value)) {
+                phonePtxt.innerHTML = "格式正确";
+                phonePtxt.style.color = '#6cbe1f';
+                phone.style.border = 'solid 1px #6cbe1f';
+                return true; // 验证通过返回 一个true  给最后点击提交时做准备  最后都返回true（通过）才通过
+            } else {
+                phonePtxt.innerHTML = "请输入11位正确手机号";
+                phonePtxt.style.color = 'red';
+                return false; // 验证不通过返回 一个false  给最后点击提交时做准备
+            }
+        }
+        phone.onblur = function () {
+            phoneBlur();
+        };
+
+        // 提交留言
+        function submitMessage() {
+            var name = $('.uname input').val();
+            var phone = $('.phone input').val();
+            var email = $('.uemil input').val();
+            var messageboard = $('.message_board').val();
+
+            var new_data = {
+                name: name,
+                phone: phone,
+                email: email,
+                messageboard: messageboard
+            };
+
+            $.ajax({
+                url: 'http://localhost:5000/api/insert/mysql/messageboard',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(new_data),
+                success: function (res) {
+                    alert('留言提交成功！');
+                },
+                error: function (err) {
+                    alert('提交失败，请检查后端接口和数据库连接！');
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            $('.about_form_submit').on('click', function (event) {
+                event.preventDefault();
+                submitMessage();
+            });
+
+            // 从后端接口获取联系信息并渲染
+            $.ajax({
+                url: 'http://localhost:5000/api/query/mysql/aboutmessage/1',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    var contact = {
+                        zh_company: data.company_name,
+                        en_company: data.company_name_en,
+                        phone: data.phone_cooperation + "（合作咨询） | " + data.phone_headquarters + "（总部）",
+                        province: "广东省",
+                        city: "深圳市",
+                        address: data.address,
+                        email: data.email_business + "（商务合作） | " + data.email_technical + "（技术咨询）"
+                    };
+                    var contactHtml = '\
+				<ul>\
+							<li class="about_title">\
+								<h4 style="text-align: left">' + contact.zh_company + '</h4>\
+								<p>' + contact.en_company + '</p>\
+							</li>\
+							<li class="about_p">\
+								<p>电话：' + contact.phone + '</p>\
+							</li>\
+							<li>\
+								<p>中国 · ' + contact.province + ' · ' + contact.city + '</p>\
+								<p>' + contact.address + '</p>\
+							</li>\
+							<li class="about_p">\
+								<p>电子邮箱：' + contact.email + '</p>\
+							</li>\
+						</ul>';
+                    document.getElementById("contact").innerHTML = contactHtml;
+                },
+                error: function (err) {
+                    console.error('获取联系信息失败：', err);
+                    // 可以设置默认的联系信息，避免页面空白
+                    var defaultContact = {
+                        zh_company: "邱氏宇宙科技有限公司",
+                        en_company: "Qiushi Space Technology Co., Ltd.",
+                        phone: "400-123-4567（合作咨询） | 0755-88886666（总部）",
+                        province: "广东省",
+                        city: "深圳市",
+                        address: "南山区科技园宇宙探索大厦A座25-28层",
+                        email: "contact@qiushigroup.com（商务合作） | tech@qiushigroup.com（技术咨询）"
+                    };
+                    var contactHtml = '\
+				<ul>\
+							<li class="about_title">\
+								<h4 style="text-align: left">' + defaultContact.zh_company + '</h4>\
+								<p>' + defaultContact.en_company + '</p>\
+							</li>\
+							<li class="about_p">\
+								<p>电话：' + defaultContact.phone + '</p>\
+							</li>\
+							<li>\
+								<p>中国 · ' + defaultContact.province + ' · ' + defaultContact.city + '</p>\
+								<p>' + defaultContact.address + '</p>\
+							</li>\
+							<li class="about_p">\
+								<p>电子邮箱：' + defaultContact.email + '</p>\
+							</li>\
+						</ul>';
+                    document.getElementById("contact").innerHTML = contactHtml;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
